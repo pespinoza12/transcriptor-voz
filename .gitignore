@@ -1,0 +1,29 @@
+# Glosario personal (clientes, nombres propios) — usa glosario_ejemplo.py como base
+glosario.py
+
+# Logs y audio temporal
+*.log
+*.log.*
+temp_audio.*
+*.wav
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Respaldos y versiones viejas locales
+*.bak*
+transcriptor3*.py
+transcriptor4.py
+transcriptor6.py
+transcriptor5.pyw
+transcriptor5.spec
+dist/
+build/
+evaluar_voz.py
+referencia.txt
+
+# Herramientas locales
+.claude/
+docs/superpowers/

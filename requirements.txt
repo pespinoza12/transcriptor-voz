@@ -1,0 +1,13 @@
+keyboard
+pyautogui
+pyperclip
+sounddevice
+numpy
+scipy
+pydub
+plyer
+Pillow
+pystray
+psutil
+torch
+transformers
