@@ -19,7 +19,6 @@ if os.name == 'nt':
             super().__init__(*args, **kwargs)
 
     subprocess.Popen = _NoWindowPopen
-import keyboard
 import pyautogui
 import pyperclip
 import sounddevice as sd
@@ -28,6 +27,7 @@ from scipy.io.wavfile import write
 from pydub import AudioSegment
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
 from PIL import Image, ImageDraw
+from hotkeys_win import GlobalHotkeys, MOD_CONTROL, MOD_ALT
 import torch
 import pystray
 from plyer import notification
@@ -635,11 +635,6 @@ class VoiceAssistant:
             if hasattr(self, 'executor') and not self.executor._shutdown:
                 self.executor.shutdown(wait=True)
 
-            try:
-                keyboard.clear_all_hotkeys()
-            except Exception as e:
-                logging.error(f"Error limpiando hotkeys: {e}")
-
             self._cleanup_temp_files()
             logging.info("Limpieza del sistema completada")
 
@@ -658,8 +653,12 @@ def main():
 
     assistant = VoiceAssistant(overlay)
 
-    keyboard.add_hotkey('ctrl+alt+a', assistant.on_start_recording)
-    keyboard.add_hotkey('ctrl+alt+d', assistant.on_stop_recording)
+    # RegisterHotKey nativo (ver hotkeys_win.py): a diferencia de la libreria
+    # `keyboard`, no usa hooks que Windows pueda remover en silencio.
+    hotkeys = GlobalHotkeys()
+    hotkeys.add(MOD_CONTROL | MOD_ALT, ord('A'), assistant.on_start_recording, 'Ctrl+Alt+A')
+    hotkeys.add(MOD_CONTROL | MOD_ALT, ord('D'), assistant.on_stop_recording, 'Ctrl+Alt+D')
+    hotkeys.start()
 
     print("Aplicacion en ejecucion.")
     logging.info("Aplicacion iniciada. Esperando comandos del usuario.")

@@ -67,6 +67,7 @@ Ctrl+Alt+D ──► WAV → MP3 (ffmpeg) ──► Whisper Large V3 Turbo (GPU/
 |---|---|
 | `transcriptor5.py` | El programa: hotkeys, grabación, Whisper, pegado, bandeja |
 | `widget_overlay.py` | Widget flotante (Tkinter, no roba foco, click-through) |
+| `hotkeys_win.py` | Atajos globales nativos (`RegisterHotKey`: sobreviven suspensión, no usan hooks frágiles) |
 | `glosario_ejemplo.py` | Plantilla del glosario (cópiala como `glosario.py`) |
 | `transcriptor_service.py` | Watchdog: relanza el programa si muere |
 | `iniciar_transcriptor.bat` | Lanzador (lo usa el autoinicio de Windows) |
